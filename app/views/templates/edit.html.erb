@@ -1,0 +1,15 @@
+<% content_for :page_title, "Edit Template" %>
+
+<div class="mb-6">
+  <%= link_to templates_path, class: "text-blue-600 hover:text-blue-800 flex items-center" do %>
+    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+    </svg>
+    Back to Templates
+  <% end %>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6">
+  <h2 class="text-xl font-semibold text-slate-800 mb-6">Edit Template</h2>
+  <%= render 'form' %>
+</div>

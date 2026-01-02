@@ -1,0 +1,47 @@
+<%= form_with model: @template, url: @template.persisted? ? template_path(@template) : templates_path do |f| %>
+  <div class="space-y-6">
+    <!-- Template Name -->
+    <div>
+      <%= f.label :name, "Template Name", class: "block text-sm font-medium text-slate-700 mb-2" %>
+      <%= f.text_field :name, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent", placeholder: "e.g., Welcome Message" %>
+      <% if @template.errors[:name].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= @template.errors[:name].first %></p>
+      <% end %>
+    </div>
+
+    <!-- Message Type -->
+    <div>
+      <%= f.label :message_type, "Message Type", class: "block text-sm font-medium text-slate-700 mb-2" %>
+      <%= f.select :message_type, [['WhatsApp', 'whatsapp'], ['SMS', 'sms']], { prompt: "Select message type" }, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+      <% if @template.errors[:message_type].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= @template.errors[:message_type].first %></p>
+      <% end %>
+    </div>
+
+    <!-- Content -->
+    <div>
+      <%= f.label :content, "Message Content", class: "block text-sm font-medium text-slate-700 mb-2" %>
+      <%= f.text_area :content, rows: 6, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent", placeholder: "Enter your message here..." %>
+      <p class="mt-1 text-sm text-slate-500">You can use variables like {first_name}, {last_name}, etc.</p>
+      <% if @template.errors[:content].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= @template.errors[:content].first %></p>
+      <% end %>
+    </div>
+
+    <!-- Media URL -->
+    <div>
+      <%= f.label :media_url, "Media URL (Optional)", class: "block text-sm font-medium text-slate-700 mb-2" %>
+      <%= f.text_field :media_url, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent", placeholder: "https://example.com/image.jpg" %>
+      <p class="mt-1 text-sm text-slate-500">For WhatsApp messages, you can attach images or PDFs.</p>
+      <% if @template.errors[:media_url].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= @template.errors[:media_url].first %></p>
+      <% end %>
+    </div>
+
+    <!-- Submit Buttons -->
+    <div class="flex justify-end space-x-3 pt-6 border-t border-slate-200">
+      <%= link_to "Cancel", templates_path, class: "px-4 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50" %>
+      <%= f.submit class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer" %>
+    </div>
+  </div>
+<% end %>

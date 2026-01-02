@@ -1,0 +1,65 @@
+<% content_for :page_title, "Edit Campaign" %>
+
+<div class="mb-6">
+  <%= link_to campaign_path(@campaign), class: "text-blue-600 hover:text-blue-800 flex items-center" do %>
+    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+    </svg>
+    Back to Campaign
+  <% end %>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6">
+  <h2 class="text-xl font-semibold text-slate-800 mb-6">Edit Campaign</h2>
+  
+  <%= form_with model: @campaign, data: { controller: "nested-form" } do |f| %>
+    <div class="space-y-6">
+      <!-- Campaign Name -->
+      <div>
+        <%= f.label :name, "Campaign Name", class: "block text-sm font-medium text-slate-700 mb-2" %>
+        <%= f.text_field :name, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+        <% if @campaign.errors[:name].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= @campaign.errors[:name].first %></p>
+        <% end %>
+      </div>
+
+      <!-- Contact List Selection -->
+      <div>
+        <%= f.label :trigger_source_list_id, "Contact List", class: "block text-sm font-medium text-slate-700 mb-2" %>
+        <%= f.collection_select :trigger_source_list_id, @brand.contact_lists, :id, :name, {}, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+        <% if @campaign.errors[:trigger_source_list_id].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= @campaign.errors[:trigger_source_list_id].first %></p>
+        <% end %>
+      </div>
+
+      <!-- Campaign Steps -->
+      <div>
+        <div class="flex justify-between items-center mb-4">
+          <label class="block text-sm font-medium text-slate-700">Campaign Steps</label>
+          <button type="button" data-action="click->nested-form#addStep" class="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700">
+            + Add Step
+          </button>
+        </div>
+
+        <div data-nested-form-target="container" class="space-y-4">
+          <%= f.fields_for :campaign_steps do |step_form| %>
+            <%= render 'step_fields', f: step_form, templates: @templates, carriers: @carriers %>
+          <% end %>
+        </div>
+
+        <!-- Template for new steps -->
+        <template data-nested-form-target="template">
+          <%= f.fields_for :campaign_steps, CampaignStep.new, child_index: 'NEW_RECORD' do |step_form| %>
+            <%= render 'step_fields', f: step_form, templates: @templates, carriers: @carriers %>
+          <% end %>
+        </template>
+      </div>
+
+      <!-- Submit Buttons -->
+      <div class="flex justify-end space-x-3 pt-6 border-t border-slate-200">
+        <%= link_to "Cancel", campaign_path(@campaign), class: "px-4 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50" %>
+        <%= f.submit "Update Campaign", class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer" %>
+      </div>
+    </div>
+  <% end %>
+</div>

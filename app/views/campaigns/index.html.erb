@@ -1,0 +1,35 @@
+<% content_for :page_title, "Campaigns" %>
+
+<div class="mb-6 flex justify-between items-center">
+  <h1 class="text-2xl font-bold text-slate-800">Campaigns</h1>
+  <%= link_to new_campaigns_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" do %>
+    <span>+ New Campaign</span>
+  <% end %>
+</div>
+
+<div class="grid grid-cols-1 gap-6">
+  <% @campaigns.each do |campaign| %>
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex justify-between items-start mb-4">
+        <div class="flex-1">
+          <h3 class="text-lg font-semibold text-slate-800 mb-2"><%= campaign.name %></h3>
+          <div class="flex items-center space-x-4 text-sm text-slate-500">
+            <span><%= campaign.campaign_steps.count %> steps</span>
+            <span>•</span>
+            <span><%= campaign.workflow_enrollments.count %> enrollments</span>
+            <span>•</span>
+            <span>List: <%= campaign.contact_list.name %></span>
+          </div>
+        </div>
+        <div class="flex items-center space-x-3">
+          <%= render partial: 'status_badge', locals: { status: campaign.status } %>
+          <%= link_to "View Details", campaign_path(campaign), class: "px-4 py-2 text-sm border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="mt-6">
+  <%= paginate @campaigns %>
+</div>

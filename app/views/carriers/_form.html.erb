@@ -1,0 +1,71 @@
+<%= form_with model: @carrier, url: @carrier.persisted? ? carrier_path(@carrier) : carriers_path do |f| %>
+  <div class="space-y-6">
+    <!-- Carrier Name -->
+    <div>
+      <%= f.label :name, "Carrier Name", class: "block text-sm font-medium text-slate-700 mb-2" %>
+      <%= f.text_field :name, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent", placeholder: "e.g., Marketing WhatsApp" %>
+      <% if @carrier.errors[:name].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= @carrier.errors[:name].first %></p>
+      <% end %>
+    </div>
+
+    <!-- Channel Type -->
+    <div>
+      <%= f.label :channel, "Channel Type", class: "block text-sm font-medium text-slate-700 mb-2" %>
+      <%= f.select :channel, [['WhatsApp', 'whatsapp'], ['SMS', 'sms']], { prompt: "Select channel type" }, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent", data: { action: "change->carrier-config#toggleConfig" } %>
+      <% if @carrier.errors[:channel].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= @carrier.errors[:channel].first %></p>
+      <% end %>
+    </div>
+
+    <!-- Configuration Section -->
+    <div class="border-t border-slate-200 pt-6">
+      <h3 class="text-lg font-medium text-slate-900 mb-4">Configuration</h3>
+      <p class="text-sm text-slate-600 mb-4">Configuration is stored as JSON. Provide the necessary API credentials.</p>
+      
+      <div class="space-y-4">
+        <!-- WhatsApp Configuration (WAHA) -->
+        <div id="whatsapp-config" class="<%= 'hidden' unless @carrier.channel == 'whatsapp' %>" data-carrier-config-target="whatsappConfig">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Base URL</label>
+              <input type="text" name="carrier[configuration][base_url]" value="<%= @carrier.configuration&.dig('base_url') %>" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="https://waha.example.com" <%= 'disabled' unless @carrier.channel == 'whatsapp' %>>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Session Name</label>
+              <input type="text" name="carrier[configuration][session_name]" value="<%= @carrier.configuration&.dig('session_name') %>" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="default" <%= 'disabled' unless @carrier.channel == 'whatsapp' %>>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">API Key</label>
+              <input type="text" name="carrier[configuration][api_key]" value="<%= @carrier.configuration&.dig('api_key') %>" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="your-api-key" <%= 'disabled' unless @carrier.channel == 'whatsapp' %>>
+            </div>
+          </div>
+        </div>
+
+        <!-- SMS Configuration -->
+        <div id="sms-config" class="<%= 'hidden' unless @carrier.channel == 'sms' %>" data-carrier-config-target="smsConfig">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Gateway URL</label>
+              <input type="text" name="carrier[configuration][gateway_url]" value="<%= @carrier.configuration&.dig('gateway_url') %>" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="https://gateway.example.com" <%= 'disabled' unless @carrier.channel == 'sms' %>>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">API Key</label>
+              <input type="text" name="carrier[configuration][api_key]" value="<%= @carrier.configuration&.dig('api_key') %>" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="your-api-key" <%= 'disabled' unless @carrier.channel == 'sms' %>>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Sender ID</label>
+              <input type="text" name="carrier[configuration][sender_id]" value="<%= @carrier.configuration&.dig('sender_id') %>" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="YourBrand" <%= 'disabled' unless @carrier.channel == 'sms' %>>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Buttons -->
+    <div class="flex justify-end space-x-3 pt-6 border-t border-slate-200">
+      <%= link_to "Cancel", carriers_path, class: "px-4 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50" %>
+      <%= f.submit class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer" %>
+    </div>
+  </div>
+<% end %>

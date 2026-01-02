@@ -1,0 +1,14 @@
+#!/usr/bin/env ruby
+
+# This script is a way to run Sidekiq from the command line
+# Usage: bin/sidekiq
+
+require "bundler/setup"
+require "sidekiq/cli"
+
+# Load the Rails application
+require_relative "../config/environment"
+
+# Start Sidekiq
+cli = Sidekiq::CLI.instance
+cli.parse
