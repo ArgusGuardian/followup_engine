@@ -25,7 +25,7 @@ gem "sidekiq", "~> 7.2"
 gem "redis", "~> 5.0"
 
 # Connection pool (required by Sidekiq, specify version for Ruby 3.3 compatibility)
-gem "connection_pool", "~> 2.4"
+gem "connection_pool", "~> 3.0"
 
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
