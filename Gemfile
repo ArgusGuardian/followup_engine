@@ -19,7 +19,7 @@ gem "propshaft"
 gem "importmap-rails"
 
 # Background job processing
-gem "sidekiq", "~> 7.2"
+gem "sidekiq", "~> 8.0"
 
 # Redis for Sidekiq
 gem "redis", "~> 5.0"
